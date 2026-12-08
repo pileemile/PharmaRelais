@@ -15,14 +15,39 @@ TP « des écrans au contrat d'API » : front du comptoir (écrans 3 et 4), back
 docker compose up --build -d     # front + back Rust
 ```
 
-Ouvrir http://localhost:8080 : l'accueil propose le comptoir ou l'espace patient. Comptoir : `nbenali` / `Bellevue-Pharmacien-2026` (pharmacien) ou
-`lgarcia` / `Bellevue-Preparateur-2026` (préparateur). Codes d'ordonnance de démonstration : `back/README.md`.
-Avec Prism, n'importe quel identifiant et mot de passe passent.
+Ouvrir http://localhost:8080 : l'accueil propose le comptoir ou l'espace patient (comptes ci-dessous).
 
-Écran 2 (espace patient MediSlot simulé, un QR code par ordonnance) : http://localhost:8080/patient,
-compte `cleroy` / `MediSlot-Patient-2026` (autres comptes : `back/README.md`). Le QR code contient le
-code de l'ordonnance et se détruit quand le code ne sert plus : délivrée, annulée ou expirée. Ouvert à
-côté du comptoir, il disparaît dans les 10 s qui suivent la délivrance. L'écran 2 n'existe pas avec Prism.
+## Comptes de test
+
+Personnes et données fictives. Les comptes n'existent que dans le back Rust : avec Prism, n'importe quel
+identifiant et mot de passe passent au comptoir, et l'espace patient n'existe pas.
+
+**Comptoir PharmaRelais** (écrans 3 et 4) : http://localhost:8080/connexion
+
+| Identifiant | Mot de passe                | Personne                 | Peut                               |
+|-------------|-----------------------------|--------------------------|------------------------------------|
+| `nbenali`   | `Bellevue-Pharmacien-2026`  | Nadia Benali, pharmacien | délivrer                           |
+| `lgarcia`   | `Bellevue-Preparateur-2026` | Léo Garcia, préparateur  | demander la validation (pas délivrer) |
+
+**Espace patient MediSlot** (écran 2, un QR code par ordonnance) : http://localhost:8080/patient/connexion
+
+| Identifiant | Mot de passe            | Patient       | Code de l'ordonnance | Cas                                            |
+|-------------|-------------------------|---------------|----------------------|------------------------------------------------|
+| `cleroy`    | `MediSlot-Patient-2026` | Camille Leroy | `K7QM3XWP9TDA`       | ordonnance simple : QR code visible            |
+| `hmartin`   | `MediSlot-Patient-2026` | Hugo Martin   | `R3NV8WQ2KMTB`       | à renouveler, délivrance 2 sur 3 possible      |
+| `amartin`   | `MediSlot-Patient-2026` | Alex Martin   | `ATTN6KQ3VWZH`       | à renouveler, pas avant le 04/01/2027 (409)    |
+| `yferrand`  | `MediSlot-Patient-2026` | Yanis Ferrand | `ANNV7QX4PLDE`       | annulée par le médecin : QR code détruit (410) |
+| `imarchand` | `MediSlot-Patient-2026` | Inès Marchand | `EXPR5TZ9HWCG`       | expirée : QR code détruit (410)                |
+
+Le QR code contient le code de l'ordonnance et se détruit quand le code ne sert plus : délivrée,
+annulée ou expirée. Pour le voir : un onglet sur l'espace patient en `cleroy`, un autre au comptoir en
+`nbenali`, saisir `K7QM3XWP9TDA` puis « Délivrer » ; dans les 10 s, le QR code disparaît.
+Les données sont en mémoire : redémarrer le back (`docker compose restart back`) remet tout à zéro.
+
+Jetons de test sans mot de passe (`SESSION=essai`, `SESSION=preparateur`) pour les `curl` et le scan
+ZAP : seulement hors Docker, avec `SESSIONS_DE_TEST=1` (voir `back/README.md`).
+
+## Lancer avec le serveur simulé Prism
 
 Même front branché sur le serveur simulé Prism à la place du back :
 
@@ -35,7 +60,7 @@ utiliser `curl` avec l'en-tête `Prefer`, ou le front en mode développement (`n
 
 Arrêter : `docker compose --profile prism down`.
 
-### Ce que font les conteneurs
+## Ce que font les conteneurs
 
 - **front** : build Angular de production servi par nginx (non root, port 8080). nginx relaie `/api`
   vers le back : une seule origine, pas de CORS, le cookie `SESSION` suit. CSP stricte
