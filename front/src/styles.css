@@ -1,0 +1,102 @@
+/* Polices système uniquement : aucune ressource externe (CSP stricte). */
+:root {
+  --police: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --police-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --texte: #1f2933;
+  --texte-doux: #52606d;
+  --fond: #ffffff;
+  --fond-page: #f5f7fa;
+  --fond-entete: #eef1f5;
+  --fond-doux: #eef1f5;
+  --bordure: #cbd2d9;
+
+  --principal: #323f4b;
+  --principal-survol: #1f2933;
+
+  --succes: #146c43;
+  --succes-fond: #e6f4ea;
+  --alerte: #8a4b00;
+  --alerte-fond: #fff4e0;
+  --erreur: #b42318;
+  --erreur-fond: #fdecea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: var(--police);
+  color: var(--texte);
+  background: var(--fond-page);
+}
+
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.carte {
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+input[type='text'] {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font: inherit;
+}
+
+input[type='text']:focus-visible,
+button:focus-visible {
+  outline: 3px solid #4c9aff;
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.principal {
+  background: var(--principal);
+  color: #fff;
+  border: 1px solid var(--principal);
+  font-weight: 600;
+}
+
+button.principal:hover:not(:disabled) {
+  background: var(--principal-survol);
+}
+
+button.secondaire {
+  background: var(--fond);
+  color: var(--texte);
+  border: 1px solid var(--texte-doux);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+code {
+  font-family: var(--police-mono);
+  background: var(--fond-doux);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
