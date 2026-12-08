@@ -196,6 +196,10 @@ async fn f8_session_obligatoire() {
     assert_probleme(&r, 401, "/erreurs/session");
     let r = envoyer(&app, "GET", "/api/comptoir/moi", Some("SESSION=inconnue"), None).await;
     assert_probleme(&r, 401, "/erreurs/session");
+    // Les en-têtes de sécurité du contrat sont aussi sur les erreurs.
+    assert_eq!(r.entetes[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
+    assert_eq!(r.entetes["cross-origin-resource-policy"], "same-origin");
+    assert_eq!(r.entetes[header::CACHE_CONTROL], "no-store");
     // Plusieurs cookies : on trouve bien SESSION.
     let r = envoyer(&app, "GET", "/api/comptoir/moi", Some("theme=sombre; SESSION=essai"), None).await;
     assert_eq!(r.status, StatusCode::OK);

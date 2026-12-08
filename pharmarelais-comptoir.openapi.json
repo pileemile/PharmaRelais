@@ -4,7 +4,7 @@
     "title": "PharmaRelais · API du comptoir",
     "version": "1.0.0",
     "summary": "API que le front du comptoir PharmaRelais appelle (écrans 3 et 4).",
-    "description": "Le front du comptoir n'appelle que ce back. Aucune route ne liste des ordonnances : on ne retrouve une ordonnance qu'avec son code, présenté par la patiente. Toutes les erreurs suivent le format problem+json (RFC 9457).",
+    "description": "Le front du comptoir n'appelle que ce back. Aucune route ne liste des ordonnances : on ne retrouve une ordonnance qu'avec son code, présenté par la patiente. Toutes les erreurs suivent le format problem+json (RFC 9457). Toutes les réponses portent X-Content-Type-Options: nosniff, Cross-Origin-Resource-Policy: same-origin et Cache-Control: no-store ; aucune ne porte d'en-tête CORS (le front passe par la même origine).",
     "license": {
       "name": "Usage pédagogique",
       "identifier": "CC-BY-4.0"
@@ -65,6 +65,15 @@
                   "type": "string"
                 },
                 "example": "SESSION=4f9c2a7e1b3d5c8f0a6e9d2b7c4f1a3e5d8b0c6f9a2e4d7b1c3f5a8e0d2b4c6f; HttpOnly; SameSite=Strict; Path=/api; Max-Age=1800; Secure"
+              },
+              "X-Content-Type-Options": {
+                "$ref": "#/components/headers/XContentTypeOptions"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "$ref": "#/components/headers/CrossOriginResourcePolicy"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
               }
             },
             "content": {
@@ -98,6 +107,17 @@
           },
           "401": {
             "description": "Identifiant ou mot de passe incorrect (même réponse dans les deux cas).",
+            "headers": {
+              "X-Content-Type-Options": {
+                "$ref": "#/components/headers/XContentTypeOptions"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "$ref": "#/components/headers/CrossOriginResourcePolicy"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -116,6 +136,15 @@
             "headers": {
               "Retry-After": {
                 "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Content-Type-Options": {
+                "$ref": "#/components/headers/XContentTypeOptions"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "$ref": "#/components/headers/CrossOriginResourcePolicy"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
               }
             },
             "content": {
@@ -153,6 +182,15 @@
                   "type": "string"
                 },
                 "example": "SESSION=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0; Secure"
+              },
+              "X-Content-Type-Options": {
+                "$ref": "#/components/headers/XContentTypeOptions"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "$ref": "#/components/headers/CrossOriginResourcePolicy"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
               }
             }
           },
@@ -173,6 +211,17 @@
         "responses": {
           "200": {
             "description": "Personne connectée.",
+            "headers": {
+              "X-Content-Type-Options": {
+                "$ref": "#/components/headers/XContentTypeOptions"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "$ref": "#/components/headers/CrossOriginResourcePolicy"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -219,6 +268,17 @@
         "responses": {
           "200": {
             "description": "Ordonnance trouvée.",
+            "headers": {
+              "X-Content-Type-Options": {
+                "$ref": "#/components/headers/XContentTypeOptions"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "$ref": "#/components/headers/CrossOriginResourcePolicy"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -278,6 +338,17 @@
         "responses": {
           "200": {
             "description": "Délivrance enregistrée.",
+            "headers": {
+              "X-Content-Type-Options": {
+                "$ref": "#/components/headers/XContentTypeOptions"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "$ref": "#/components/headers/CrossOriginResourcePolicy"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -351,7 +422,18 @@
         },
         "responses": {
           "202": {
-            "description": "Demande reçue, elle sera traitée par un pharmacien."
+            "description": "Demande reçue, elle sera traitée par un pharmacien.",
+            "headers": {
+              "X-Content-Type-Options": {
+                "$ref": "#/components/headers/XContentTypeOptions"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "$ref": "#/components/headers/CrossOriginResourcePolicy"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            }
           },
           "400": {
             "$ref": "#/components/responses/Invalide"
@@ -673,6 +755,36 @@
           "minimum": 1
         },
         "example": 60
+      },
+      "XContentTypeOptions": {
+        "description": "Le navigateur ne doit jamais interpréter la réponse autrement que son Content-Type (pas de HTML ou de script deviné).",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "nosniff"
+          ]
+        },
+        "example": "nosniff"
+      },
+      "CrossOriginResourcePolicy": {
+        "description": "Une autre origine ne peut pas charger la réponse.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "same-origin"
+          ]
+        },
+        "example": "same-origin"
+      },
+      "CacheControl": {
+        "description": "Données de santé : jamais en cache.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "no-store"
+          ]
+        },
+        "example": "no-store"
       }
     },
     "examples": {
@@ -783,6 +895,17 @@
     "responses": {
       "Invalide": {
         "description": "Requête invalide (champ en trop, code mal formé, identifiant non UUID).",
+        "headers": {
+          "X-Content-Type-Options": {
+            "$ref": "#/components/headers/XContentTypeOptions"
+          },
+          "Cross-Origin-Resource-Policy": {
+            "$ref": "#/components/headers/CrossOriginResourcePolicy"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
         "content": {
           "application/problem+json": {
             "schema": {
@@ -798,6 +921,17 @@
       },
       "Session": {
         "description": "Pas de session valide.",
+        "headers": {
+          "X-Content-Type-Options": {
+            "$ref": "#/components/headers/XContentTypeOptions"
+          },
+          "Cross-Origin-Resource-Policy": {
+            "$ref": "#/components/headers/CrossOriginResourcePolicy"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
         "content": {
           "application/problem+json": {
             "schema": {
@@ -813,6 +947,17 @@
       },
       "Interdit": {
         "description": "Rôle insuffisant : seul un pharmacien délivre.",
+        "headers": {
+          "X-Content-Type-Options": {
+            "$ref": "#/components/headers/XContentTypeOptions"
+          },
+          "Cross-Origin-Resource-Policy": {
+            "$ref": "#/components/headers/CrossOriginResourcePolicy"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
         "content": {
           "application/problem+json": {
             "schema": {
@@ -828,6 +973,17 @@
       },
       "Introuvable": {
         "description": "Aucune ordonnance pour ce code (ou ce couple identifiant + code).",
+        "headers": {
+          "X-Content-Type-Options": {
+            "$ref": "#/components/headers/XContentTypeOptions"
+          },
+          "Cross-Origin-Resource-Policy": {
+            "$ref": "#/components/headers/CrossOriginResourcePolicy"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
         "content": {
           "application/problem+json": {
             "schema": {
@@ -843,6 +999,17 @@
       },
       "DejaDelivree": {
         "description": "Ordonnance déjà délivrée. Ne dit ni où ni quand.",
+        "headers": {
+          "X-Content-Type-Options": {
+            "$ref": "#/components/headers/XContentTypeOptions"
+          },
+          "Cross-Origin-Resource-Policy": {
+            "$ref": "#/components/headers/CrossOriginResourcePolicy"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
         "content": {
           "application/problem+json": {
             "schema": {
@@ -858,6 +1025,17 @@
       },
       "ConflitDelivrance": {
         "description": "Déjà délivrée, ou renouvellement demandé trop tôt (type distinct).",
+        "headers": {
+          "X-Content-Type-Options": {
+            "$ref": "#/components/headers/XContentTypeOptions"
+          },
+          "Cross-Origin-Resource-Policy": {
+            "$ref": "#/components/headers/CrossOriginResourcePolicy"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
         "content": {
           "application/problem+json": {
             "schema": {
@@ -882,6 +1060,17 @@
       },
       "PlusValable": {
         "description": "Ordonnance expirée, ou annulée par le médecin (type distinct, sans motif médical).",
+        "headers": {
+          "X-Content-Type-Options": {
+            "$ref": "#/components/headers/XContentTypeOptions"
+          },
+          "Cross-Origin-Resource-Policy": {
+            "$ref": "#/components/headers/CrossOriginResourcePolicy"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
         "content": {
           "application/problem+json": {
             "schema": {
@@ -914,6 +1103,15 @@
         "headers": {
           "Retry-After": {
             "$ref": "#/components/headers/RetryAfter"
+          },
+          "X-Content-Type-Options": {
+            "$ref": "#/components/headers/XContentTypeOptions"
+          },
+          "Cross-Origin-Resource-Policy": {
+            "$ref": "#/components/headers/CrossOriginResourcePolicy"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
           }
         },
         "content": {

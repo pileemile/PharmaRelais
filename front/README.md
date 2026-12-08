@@ -6,7 +6,7 @@ Angular 22 (standalone, zoneless, signals). Le front n'appelle que `/api/comptoi
 
 ```bash
 # 1. Serveur simulé, depuis le dossier PharmaRelais/
-npx @stoplight/prism-cli mock -p 4010 pharmarelais-comptoir.openapi.json
+npx @stoplight/prism-cli mock --cors=false -p 4010 pharmarelais-comptoir.openapi.json
 
 # 2. Front, depuis PharmaRelais/front/
 npm start            # http://localhost:4200, /api relayé vers 127.0.0.1:4010 (proxy.conf.json)
