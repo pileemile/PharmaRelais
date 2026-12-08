@@ -19,6 +19,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
+| Info | Informational | http://host.docker.internal:4010 | Percentage of responses with status code 2xx | 11 % |
 | Info | Informational | http://host.docker.internal:4010 | Percentage of responses with status code 4xx | 99 % |
 | Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with content type application/json | 2 % |
 | Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with content type application/problem+json | 94 % |
@@ -73,8 +74,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/5394874723102982130
-  * Node Name: `http://host.docker.internal:4010/5394874723102982130`
+* URL: http://host.docker.internal:4010/6759329722208092691
+  * Node Name: `http://host.docker.internal:4010/6759329722208092691`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -94,8 +95,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/6368178569120899309
-  * Node Name: `http://host.docker.internal:4010/api/6368178569120899309`
+* URL: http://host.docker.internal:4010/api/2065138892357718788
+  * Node Name: `http://host.docker.internal:4010/api/2065138892357718788`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -115,8 +116,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/comptoir/6614873057091437458
-  * Node Name: `http://host.docker.internal:4010/api/comptoir/6614873057091437458`
+* URL: http://host.docker.internal:4010/api/comptoir/5092702826431525722
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/5092702826431525722`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -157,8 +158,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/365629057605210536
-  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/365629057605210536`
+* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/4138501066634793721
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/4138501066634793721`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -178,8 +179,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/8988105425656151172
-  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/8988105425656151172`
+* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/972649618461860953
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/972649618461860953`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``

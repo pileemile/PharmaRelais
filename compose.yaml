@@ -32,7 +32,8 @@ services:
     image: stoplight/prism:5
     profiles: ["prism"]
     # --multiprocess=false : l'image 5.15 plante sinon au démarrage (TypeError … 'isPrimary').
-    command: mock --multiprocess=false -h 0.0.0.0 -p 4010 /contrat/pharmarelais-comptoir.openapi.json
+    # --cors=false : pas d'en-tête CORS ouvert, comme le vrai back.
+    command: mock --multiprocess=false --cors=false -h 0.0.0.0 -p 4010 /contrat/pharmarelais-comptoir.openapi.json
     volumes:
       - ./pharmarelais-comptoir.openapi.json:/contrat/pharmarelais-comptoir.openapi.json:ro
     expose:
