@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ComptoirApi } from '../../api/comptoir-api';
 import { ErreurApi } from '../../api/probleme';
 import { Decompte } from '../../etat/decompte';
@@ -11,6 +11,7 @@ import { Session } from '../../etat/session';
  */
 @Component({
   selector: 'app-connexion',
+  imports: [RouterLink],
   templateUrl: './connexion.html',
   styleUrl: './connexion.css',
 })
