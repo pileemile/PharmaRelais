@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { ComptoirApi } from '../api/comptoir-api';
 import { OrdonnanceCourante } from '../etat/ordonnance-courante';
@@ -8,14 +8,15 @@ import { Session } from '../etat/session';
 
 @Component({
   selector: 'app-entete',
+  imports: [RouterLink],
   template: `
     <header class="entete">
       <div class="marque">
         @if (espacePatient()) {
-          <strong>MediSlot</strong>
+          <a class="accueil" routerLink="/"><strong>MediSlot</strong></a>
           <span class="pharmacie">Espace patient</span>
         } @else {
-          <strong>PharmaRelais</strong>
+          <a class="accueil" routerLink="/"><strong>PharmaRelais</strong></a>
           @if (moi(); as m) {
             <span class="pharmacie">{{ m.pharmacie }}</span>
           }
@@ -44,6 +45,10 @@ import { Session } from '../etat/session';
       display: flex;
       gap: 1rem;
       align-items: center;
+    }
+    .accueil {
+      color: inherit;
+      text-decoration: none;
     }
     .pharmacie,
     .utilisateur span {

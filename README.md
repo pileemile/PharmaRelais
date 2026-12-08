@@ -15,7 +15,7 @@ TP « des écrans au contrat d'API » : front du comptoir (écrans 3 et 4), back
 docker compose up --build -d     # front + back Rust
 ```
 
-Ouvrir http://localhost:8080 et se connecter : `nbenali` / `Bellevue-Pharmacien-2026` (pharmacien) ou
+Ouvrir http://localhost:8080 : l'accueil propose le comptoir ou l'espace patient. Comptoir : `nbenali` / `Bellevue-Pharmacien-2026` (pharmacien) ou
 `lgarcia` / `Bellevue-Preparateur-2026` (préparateur). Codes d'ordonnance de démonstration : `back/README.md`.
 Avec Prism, n'importe quel identifiant et mot de passe passent.
 
