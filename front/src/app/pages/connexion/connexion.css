@@ -36,3 +36,9 @@ input[type='password']:focus-visible {
   display: block;
   font-weight: 400;
 }
+
+.ailleurs {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}

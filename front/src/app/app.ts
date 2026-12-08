@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Session } from './etat/session';
 import { Entete } from './layout/entete';
 
 @Component({
@@ -13,8 +12,5 @@ import { Entete } from './layout/entete';
     </main>
   `,
 })
-export class App {
-  constructor() {
-    void inject(Session).charger();
-  }
-}
+/** La session du comptoir est lue par `comptoirGuard`, seulement sur les écrans du comptoir. */
+export class App {}

@@ -11,6 +11,7 @@ pub mod journal;
 pub mod limite;
 pub mod medislot;
 pub mod modele;
+pub mod patient;
 pub mod probleme;
 pub mod session;
 
@@ -26,9 +27,9 @@ use chrono::{DateTime, FixedOffset, Local, NaiveDate};
 use comptes::Comptes;
 use journal::Journal;
 use limite::Limiteur;
-use medislot::MediSlot;
+use medislot::{EspacePatient, MediSlot};
 use probleme::Probleme;
-use session::Sessions;
+use session::{Patiente, Sessions};
 
 /// Source de l'heure, remplaçable dans les tests.
 pub type Horloge = Arc<dyn Fn() -> DateTime<FixedOffset> + Send + Sync>;
@@ -41,6 +42,10 @@ pub struct Etat<M> {
     pub medislot: M,
     pub comptes: Comptes,
     pub sessions: Sessions,
+    /// Espace patient MediSlot (écran 2) : comptes et sessions séparés de ceux du comptoir.
+    /// Vides par défaut : `main` charge les patientes de démonstration.
+    pub comptes_patientes: Comptes<Patiente>,
+    pub sessions_patientes: Sessions<Patiente>,
     pub limiteur: Limiteur,
     pub journal: Journal,
     pub horloge: Horloge,
@@ -52,6 +57,8 @@ impl<M> Etat<M> {
             medislot,
             comptes,
             sessions,
+            comptes_patientes: Comptes::default(),
+            sessions_patientes: Sessions::patientes(),
             limiteur: Limiteur::default(),
             journal: Journal::new(horloge.clone()),
             horloge,
@@ -69,7 +76,13 @@ impl<M> FromRef<Arc<Etat<M>>> for Sessions {
     }
 }
 
-pub fn application<M: MediSlot>(etat: Arc<Etat<M>>) -> Router {
+impl<M> FromRef<Arc<Etat<M>>> for Sessions<Patiente> {
+    fn from_ref(etat: &Arc<Etat<M>>) -> Self {
+        etat.sessions_patientes.clone()
+    }
+}
+
+pub fn application<M: MediSlot + EspacePatient>(etat: Arc<Etat<M>>) -> Router {
     Router::new()
         .route("/api/comptoir/connexion", post(connexion::connexion::<M>))
         .route("/api/comptoir/deconnexion", post(connexion::deconnexion::<M>))
@@ -77,6 +90,9 @@ pub fn application<M: MediSlot>(etat: Arc<Etat<M>>) -> Router {
         .route("/api/comptoir/recherche", post(comptoir::recherche::<M>))
         .route("/api/comptoir/ordonnances/{id}/delivrance", post(comptoir::delivrance::<M>))
         .route("/api/comptoir/ordonnances/{id}/demande-validation", post(comptoir::demande_validation::<M>))
+        .route("/api/patient/connexion", post(patient::connexion::<M>))
+        .route("/api/patient/deconnexion", post(patient::deconnexion::<M>))
+        .route("/api/patient/ordonnances", get(patient::ordonnances::<M>))
         .fallback(|| async { Probleme::route_inconnue() })
         .method_not_allowed_fallback(|| async { Probleme::methode() })
         .layer(axum::middleware::map_response(entetes_securite))

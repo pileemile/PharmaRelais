@@ -11,7 +11,7 @@ use std::future::Future;
 use chrono::NaiveDate;
 use uuid::Uuid;
 
-use crate::modele::{OrdonnanceComptoir, ResultatDelivrance};
+use crate::modele::{OrdonnanceComptoir, OrdonnancePatient, ResultatDelivrance};
 use crate::probleme::Probleme;
 
 /// Refus renvoyés par MediSlot, relayés tels quels au comptoir.
@@ -51,4 +51,12 @@ pub trait MediSlot: Send + Sync + 'static {
         pharmacien_rpps: &str,
         cle_idempotence: Uuid,
     ) -> impl Future<Output = Result<ResultatDelivrance, RefusMediSlot>> + Send;
+}
+
+/// Espace patient de MediSlot (écran 2) : la patiente voit ses ordonnances et le code de chacune.
+/// Ce n'est pas l'API partenaire : le back PharmaRelais ne s'en sert pas pour le comptoir.
+pub trait EspacePatient: Send + Sync + 'static {
+    /// Les ordonnances rattachées à ce compte patient, les plus récentes d'abord.
+    /// Le code n'est renvoyé que pour une ordonnance qui peut encore être délivrée.
+    fn ordonnances_du_patient(&self, compte: &str) -> impl Future<Output = Vec<OrdonnancePatient>> + Send;
 }
