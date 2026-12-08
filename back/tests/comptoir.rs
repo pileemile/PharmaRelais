@@ -131,6 +131,9 @@ async fn f2_recherche_renvoie_seulement_l_utile() {
         assert!(!texte.contains(interdit), "{interdit} ne doit pas sortir");
     }
     assert_eq!(r.entetes[header::CACHE_CONTROL], "no-store");
+    assert_eq!(r.entetes[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
+    assert_eq!(r.entetes["cross-origin-resource-policy"], "same-origin");
+    assert!(r.entetes.get(header::ACCESS_CONTROL_ALLOW_ORIGIN).is_none(), "pas de CORS ouvert");
 }
 
 #[tokio::test]

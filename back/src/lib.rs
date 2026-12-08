@@ -76,11 +76,13 @@ pub fn application<M: MediSlot>(etat: Arc<Etat<M>>) -> Router {
         .with_state(etat)
 }
 
-/// Données de santé : jamais en cache, jamais interprétées autrement que comme du JSON.
+/// Données de santé : jamais en cache, jamais interprétées autrement que comme du JSON,
+/// jamais chargées par une autre origine. Pas d'en-tête CORS : le front passe par la même origine.
 async fn entetes_securite(mut reponse: Response) -> Response {
     let h = reponse.headers_mut();
     h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
     h.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
     h.insert(header::REFERRER_POLICY, HeaderValue::from_static("no-referrer"));
+    h.insert("cross-origin-resource-policy", HeaderValue::from_static("same-origin"));
     reponse
 }

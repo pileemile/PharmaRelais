@@ -45,7 +45,10 @@ Les données sont en mémoire : un redémarrage remet tout à zéro.
 - Renouvellement : rang, restantes, `prochaineDes` ; 409 `trop-tot` avant la date.
 - 410 distincts `expiree` / `annulee`, sans motif médical.
 - 5 codes faux → session bloquée 60 s (429 + `Retry-After`).
-- Erreurs en `application/problem+json` ; `Cache-Control: no-store` sur toutes les réponses ; journal des actions.
+- Erreurs en `application/problem+json` ; journal des actions.
+- En-têtes sur toutes les réponses : `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`,
+  `Cross-Origin-Resource-Policy: same-origin`, `Referrer-Policy: no-referrer`, aucun en-tête CORS
+  (scan ZAP : 0 alerte, voir `../securite/zap/ALERTES.md`).
 
 ## Tests
 
