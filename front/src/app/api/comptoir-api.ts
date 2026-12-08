@@ -13,6 +13,15 @@ import { versErreurApi } from './probleme';
 export class ComptoirApi {
   private readonly http = inject(HttpClient);
 
+  /** Pose le cookie SESSION (HttpOnly) : le front ne le voit ni ne le stocke. */
+  connexion(identifiant: string, motDePasse: string): Promise<Moi> {
+    return appeler(this.http.post<Moi>('/api/comptoir/connexion', { identifiant, motDePasse }));
+  }
+
+  deconnexion(): Promise<void> {
+    return appeler(this.http.post<void>('/api/comptoir/deconnexion', null));
+  }
+
   moi(): Promise<Moi> {
     return appeler(this.http.get<Moi>('/api/comptoir/moi'));
   }

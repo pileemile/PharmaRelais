@@ -14,14 +14,32 @@ ADRESSE=127.0.0.1:8080 cargo run  # autre adresse
 
 Prism et ce back ne peuvent pas tourner en même temps sur 4010 : c'est l'un ou l'autre.
 
-## Sessions de démonstration
+## Connexion
 
-| Cookie                | Personne                 |
-|-----------------------|--------------------------|
-| `SESSION=essai`       | Nadia Benali, pharmacien |
-| `SESSION=preparateur` | Léo Garcia, préparateur  |
+Comptes de démonstration (fictifs) :
 
-Dans le front : `document.cookie = "SESSION=preparateur"` pour jouer le préparateur.
+| Identifiant | Mot de passe                | Personne                 |
+|-------------|-----------------------------|--------------------------|
+| `nbenali`   | `Bellevue-Pharmacien-2026`  | Nadia Benali, pharmacien |
+| `lgarcia`   | `Bellevue-Preparateur-2026` | Léo Garcia, préparateur  |
+
+- `POST /api/comptoir/connexion` `{"identifiant","motDePasse"}` : mot de passe vérifié avec Argon2id
+  (jamais stocké en clair), puis cookie `SESSION` : jeton aléatoire de 256 bits, `HttpOnly`,
+  `SameSite=Strict`, `Path=/api`, `Secure`, expiré après 30 minutes sans activité.
+- Même réponse 401 pour un identifiant inconnu et un mauvais mot de passe (temps de calcul identique).
+- 5 mots de passe faux pour un identifiant : 429 pendant 60 s.
+- `POST /api/comptoir/deconnexion` : ferme la session et efface le cookie.
+- Chaque connexion crée un nouveau jeton et ferme l'ancien.
+
+`Secure` est accepté en HTTP sur `localhost` / `127.0.0.1` par les navigateurs. Pour un accès en HTTP
+depuis une autre adresse : `COOKIE_SECURE=0`.
+
+### Jetons de test (curl de l'énoncé, scan ZAP)
+
+`SESSIONS_DE_TEST=1 cargo run` ajoute deux sessions fixes, sans mot de passe :
+`SESSION=essai` (pharmacien) et `SESSION=preparateur`. Elles servent aux `curl` de l'énoncé et au scan
+ZAP. **Jamais en production** : ce sont des portes d'entrée sans mot de passe. Désactivées par défaut
+(et dans Docker).
 
 ## Ordonnances de démonstration (fictives)
 
@@ -37,7 +55,7 @@ Les données sont en mémoire : un redémarrage remet tout à zéro.
 
 ## Ce que le back garantit
 
-- Session obligatoire (cookie `SESSION`) ; le rôle vient de la session, jamais de la requête (401, 403).
+- Session obligatoire (cookie `SESSION`, posé par la connexion) ; le rôle vient de la session, jamais de la requête (401, 403).
 - Corps `{"code"}` seul, 12 caractères `^[A-HJ-NP-Z2-9]{12}$` ; identifiant en UUID (400).
 - Réponse de recherche réduite : ni téléphone, ni motif, ni adresse (ils existent côté MediSlot et n'en sortent pas).
 - Délivrance : identifiant **et** code ; pharmacien seulement ; une clé d'idempotence par délivrance ;
@@ -53,13 +71,13 @@ Les données sont en mémoire : un redémarrage remet tout à zéro.
 ## Tests
 
 ```bash
-cargo test                  # 21 tests : F1–F9, F20, F21, rôles, limite d'essais, double délivrance
+cargo test                  # 31 tests : F1–F9, F20, F21, rôles, limite d'essais, double délivrance, connexion
 cargo clippy --all-targets
 ```
 
 Vérifier les réponses contre le contrat (Prism en proxy validant) :
 
 ```bash
-ADRESSE=127.0.0.1:8080 cargo run &
+SESSIONS_DE_TEST=1 ADRESSE=127.0.0.1:8080 cargo run &
 npx @stoplight/prism-cli proxy ../pharmarelais-comptoir.openapi.json http://127.0.0.1:8080 -p 4011 --errors
 ```

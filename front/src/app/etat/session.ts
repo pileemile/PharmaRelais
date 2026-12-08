@@ -25,6 +25,11 @@ export class Session {
     }
   }
 
+  connecte(moi: Moi): void {
+    this.moi.set(moi);
+    this.erreur.set(null);
+  }
+
   oublier(): void {
     this.moi.set(null);
   }

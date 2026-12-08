@@ -218,7 +218,7 @@ td {
 	</h2>
 
 	<h3>
-		Generated on Tue, 8 Dec 2026 10:43:57
+		Generated on Tue, 8 Dec 2026 11:38:37
 	</h3>
 
 	<h3>
@@ -267,7 +267,7 @@ td {
 					<div>Informational</div>
 				</td>
 				<td align="center">
-					<div>3</div>
+					<div>4</div>
 				</td>
 			</tr>
 			<tr>
@@ -308,7 +308,7 @@ td {
 					<div>Percentage of responses with status code 2xx</div>
 				</td>
 				<td align="center">
-					<div>3 %</div>
+					<div>32 %</div>
 				</td>
 				</tr>
 			
@@ -326,7 +326,7 @@ td {
 					<div>Percentage of responses with status code 4xx</div>
 				</td>
 				<td align="center">
-					<div>96 %</div>
+					<div>67 %</div>
 				</td>
 				</tr>
 			
@@ -344,7 +344,7 @@ td {
 					<div>Percentage of endpoints with content type application/json</div>
 				</td>
 				<td align="center">
-					<div>10 %</div>
+					<div>11 %</div>
 				</td>
 				</tr>
 			
@@ -362,7 +362,7 @@ td {
 					<div>Percentage of endpoints with content type application/problem+json</div>
 				</td>
 				<td align="center">
-					<div>86 %</div>
+					<div>82 %</div>
 				</td>
 				</tr>
 			
@@ -380,7 +380,7 @@ td {
 					<div>Percentage of endpoints with method GET</div>
 				</td>
 				<td align="center">
-					<div>56 %</div>
+					<div>50 %</div>
 				</td>
 				</tr>
 			
@@ -398,7 +398,7 @@ td {
 					<div>Percentage of endpoints with method POST</div>
 				</td>
 				<td align="center">
-					<div>43 %</div>
+					<div>50 %</div>
 				</td>
 				</tr>
 			
@@ -416,7 +416,7 @@ td {
 					<div>Count of total endpoints</div>
 				</td>
 				<td align="center">
-					<div>30   </div>
+					<div>34   </div>
 				</td>
 				</tr>
 			
@@ -451,8 +451,8 @@ td {
 				<td><a href="#10098">Cross-Domain Misconfiguration</a></td>
 				<td align="center" class="risk-2">Medium</td>
 				
+				<td align="center">Systemic</td>
 				
-				<td align="center">4</td>
 				
 			</tr>
 			<tr>
@@ -460,7 +460,7 @@ td {
 				<td align="center" class="risk-1">Low</td>
 				
 				
-				<td align="center">3</td>
+				<td align="center">4</td>
 				
 			</tr>
 			<tr>
@@ -468,7 +468,7 @@ td {
 				<td align="center" class="risk-0">Informational</td>
 				
 				
-				<td align="center">30</td>
+				<td align="center">33</td>
 				
 			</tr>
 			<tr>
@@ -480,11 +480,19 @@ td {
 				
 			</tr>
 			<tr>
+				<td><a href="#10112">Session Management Response Identified</a></td>
+				<td align="center" class="risk-0">Informational</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
 				<td><a href="#10049">Storable and Cacheable Content</a></td>
 				<td align="center" class="risk-0">Informational</td>
 				
 				
-				<td align="center">3</td>
+				<td align="center">5</td>
 				
 			</tr>
 		</table>
@@ -526,6 +534,45 @@ td {
 						<td width="20%"
 							class="indent2">Method</td>
 						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/deconnexion">http://host.docker.internal:4010/api/comptoir/deconnexion</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/deconnexion</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">POST</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -671,8 +718,8 @@ td {
 				<tr>
 					<td width="20%">Instances</td>
 					
+					<td width="80%">Systemic</td>
 					
-					<td width="80%">4</td>
 					
 				</tr>
 				<tr>
@@ -741,6 +788,48 @@ td {
 						<td width="20%"
 							class="indent2">Method</td>
 						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">x-content-type-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</div>
+							<br />
+						
+							<div>At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/connexion">http://host.docker.internal:4010/api/comptoir/connexion</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/connexion ()({identifiant,motDePasse})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">POST</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -857,7 +946,7 @@ td {
 					<td width="20%">Instances</td>
 					
 					
-					<td width="80%">3</td>
+					<td width="80%">4</td>
 					
 				</tr>
 				<tr>
@@ -996,12 +1085,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://host.docker.internal:4010/3172540450344318014">http://host.docker.internal:4010/3172540450344318014</a></td>
+						<td width="80%"><a href="http://host.docker.internal:4010/2960744741273425799">http://host.docker.internal:4010/2960744741273425799</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/3172540450344318014</td>
+						<td width="80%">http://host.docker.internal:4010/2960744741273425799</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1104,12 +1193,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://host.docker.internal:4010/api/5072610676028314044">http://host.docker.internal:4010/api/5072610676028314044</a></td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/7779322902498670391">http://host.docker.internal:4010/api/7779322902498670391</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/api/5072610676028314044</td>
+						<td width="80%">http://host.docker.internal:4010/api/7779322902498670391</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1212,12 +1301,48 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/715298179999687910">http://host.docker.internal:4010/api/comptoir/715298179999687910</a></td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/5836970893621182864">http://host.docker.internal:4010/api/comptoir/5836970893621182864</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/api/comptoir/715298179999687910</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/5836970893621182864</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">404</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/actuator/health">http://host.docker.internal:4010/api/comptoir/actuator/health</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/actuator/health</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1356,6 +1481,42 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/ordonnances/674005640460269124">http://host.docker.internal:4010/api/comptoir/ordonnances/674005640460269124</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/ordonnances/674005640460269124</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">404</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
 						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40">http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40</a></td>
 					</tr>
 					<tr>
@@ -1428,12 +1589,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/1390847837153690703">http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/1390847837153690703</a></td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/227310648414865629">http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/227310648414865629</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/1390847837153690703</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/227310648414865629</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1464,17 +1625,53 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/actuator/health">http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/actuator/health</a></td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/connexion">http://host.docker.internal:4010/api/comptoir/connexion</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/actuator/health</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/connexion ()({identifiant,motDePasse})</td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Method</td>
-						<td width="80%">GET</td>
+						<td width="80%">POST</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">400</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/connexion/">http://host.docker.internal:4010/api/comptoir/connexion/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/connexion/ ()({identifiant,motDePasse})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">POST</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1500,17 +1697,17 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/ordonnances/8183558466783737418">http://host.docker.internal:4010/api/comptoir/ordonnances/8183558466783737418</a></td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/deconnexion/">http://host.docker.internal:4010/api/comptoir/deconnexion/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/api/comptoir/ordonnances/8183558466783737418</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/deconnexion/</td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Method</td>
-						<td width="80%">GET</td>
+						<td width="80%">POST</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1757,7 +1954,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/computeMetadata/v1/ ()({code})</td>
+						<td width="80%">http://host.docker.internal:4010/computeMetadata/v1/ ()({identifiant,motDePasse})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1793,7 +1990,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/latest/meta-data/ ()({code})</td>
+						<td width="80%">http://host.docker.internal:4010/latest/meta-data/ ()({identifiant,motDePasse})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1829,7 +2026,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/metadata/instance ()({code})</td>
+						<td width="80%">http://host.docker.internal:4010/metadata/instance ()({identifiant,motDePasse})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1865,7 +2062,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/metadata/v1 ()({code})</td>
+						<td width="80%">http://host.docker.internal:4010/metadata/v1 ()({identifiant,motDePasse})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1901,7 +2098,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/opc/v1/instance/ ()({code})</td>
+						<td width="80%">http://host.docker.internal:4010/opc/v1/instance/ ()({identifiant,motDePasse})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1937,7 +2134,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/opc/v2/instance/ ()({code})</td>
+						<td width="80%">http://host.docker.internal:4010/opc/v2/instance/ ()({identifiant,motDePasse})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1973,7 +2170,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://host.docker.internal:4010/openstack/latest/meta_data.json ()({code})</td>
+						<td width="80%">http://host.docker.internal:4010/openstack/latest/meta_data.json ()({identifiant,motDePasse})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2005,7 +2202,7 @@ td {
 					<td width="20%">Instances</td>
 					
 					
-					<td width="80%">30</td>
+					<td width="80%">33</td>
 					
 				</tr>
 				<tr>
@@ -2167,6 +2364,100 @@ td {
 			<table class="results">
 				<tr height="24">
 					<th width="20%" class="risk-0"><a
+						id="10112"></a>
+						<div>Informational</div></th>
+					<th class="risk-0">Session Management Response Identified</th>
+				</tr>
+				<tr>
+					<td width="20%">Description</td>
+					<td width="80%">
+							<div>The given response has been identified as containing a session management token. The &#39;Other Info&#39; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/connexion">http://host.docker.internal:4010/api/comptoir/connexion</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/connexion ()({identifiant,motDePasse})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">POST</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">SESSION</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">SESSION</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>cookie:SESSION</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instances</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solution</td>
+					<td width="80%">
+							<div>This is an informational alert rather than a vulnerability and so there is nothing to fix.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Reference</td>
+					<td width="80%">
+							<a href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10112/">10112</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
 						id="10049"></a>
 						<div>Informational</div></th>
 					<th class="risk-0">Storable and Cacheable Content</th>
@@ -2196,6 +2487,84 @@ td {
 						<td width="20%"
 							class="indent2">Method</td>
 						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/connexion">http://host.docker.internal:4010/api/comptoir/connexion</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/connexion ()({identifiant,motDePasse})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">POST</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://host.docker.internal:4010/api/comptoir/deconnexion">http://host.docker.internal:4010/api/comptoir/deconnexion</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://host.docker.internal:4010/api/comptoir/deconnexion</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">POST</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2303,7 +2672,7 @@ td {
 					<td width="20%">Instances</td>
 					
 					
-					<td width="80%">3</td>
+					<td width="80%">5</td>
 					
 				</tr>
 				<tr>
