@@ -1,0 +1,146 @@
+.entete-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.entete-page h1 {
+  margin: 0;
+}
+
+.ordonnance {
+  margin-bottom: 1rem;
+}
+
+.ordonnance .bandeau {
+  margin: 0.75rem 0 0;
+}
+
+.titre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.titre h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.badge {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--fond-doux);
+  color: var(--texte-doux);
+}
+
+.badge.succes {
+  background: var(--succes-fond);
+  color: var(--succes);
+}
+
+.badge.alerte {
+  background: var(--alerte-fond);
+  color: var(--alerte);
+}
+
+.badge.danger {
+  background: var(--erreur-fond);
+  color: var(--erreur);
+}
+
+.doux {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+.fort {
+  font-weight: 600;
+}
+
+.corps {
+  display: grid;
+  grid-template-columns: 1fr 15rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 40rem) {
+  .corps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lignes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lignes li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.code {
+  text-align: center;
+}
+
+.code p {
+  margin: 0.25rem 0;
+}
+
+.qr {
+  width: 12rem;
+  margin: 0 auto 0.5rem;
+}
+
+.etiquette {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texte-doux);
+}
+
+.valeur {
+  font-family: var(--police-mono);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.detruit {
+  padding: 1rem;
+  border: 2px dashed var(--bordure);
+  border-radius: 8px;
+  background: var(--fond-doux);
+}
+
+.aide {
+  margin: 1rem 0 0;
+}
+
+.bandeau {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+
+.bandeau p {
+  margin: 0.15rem 0;
+}
+
+.bandeau.succes {
+  background: var(--succes-fond);
+  border-color: var(--succes);
+}
+
+.bandeau.alerte {
+  background: var(--alerte-fond);
+  border-color: var(--alerte);
+}

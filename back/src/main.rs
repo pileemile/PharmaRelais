@@ -26,7 +26,11 @@ async fn main() -> std::io::Result<()> {
         tracing::warn!("jetons de session de test actifs (SESSION=essai, SESSION=preparateur)");
         sessions = sessions.avec_jetons_de_test();
     }
-    let etat = Arc::new(Etat::new(medislot, Comptes::demo(), sessions, horloge));
+    let mut etat = Etat::new(medislot, Comptes::demo(), sessions, horloge);
+    // Espace patient MediSlot simulé (écran 2, QR code de chaque ordonnance).
+    etat.comptes_patientes = Comptes::patientes_demo();
+    etat.sessions_patientes.cookie_secure = etat.sessions.cookie_secure;
+    let etat = Arc::new(etat);
 
     let ecoute = tokio::net::TcpListener::bind(&adresse).await?;
     tracing::info!("back PharmaRelais sur http://{adresse}");

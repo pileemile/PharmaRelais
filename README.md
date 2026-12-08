@@ -19,6 +19,11 @@ Ouvrir http://localhost:8080 et se connecter : `nbenali` / `Bellevue-Pharmacien-
 `lgarcia` / `Bellevue-Preparateur-2026` (préparateur). Codes d'ordonnance de démonstration : `back/README.md`.
 Avec Prism, n'importe quel identifiant et mot de passe passent.
 
+Écran 2 (espace patient MediSlot simulé, un QR code par ordonnance) : http://localhost:8080/patient,
+compte `cleroy` / `MediSlot-Patient-2026` (autres comptes : `back/README.md`). Le QR code contient le
+code de l'ordonnance et se détruit quand le code ne sert plus : délivrée, annulée ou expirée. Ouvert à
+côté du comptoir, il disparaît dans les 10 s qui suivent la délivrance. L'écran 2 n'existe pas avec Prism.
+
 Même front branché sur le serveur simulé Prism à la place du back :
 
 ```bash

@@ -341,3 +341,9 @@ impl pharmarelais_back::medislot::MediSlot for PartageMediSlot {
         self.0.delivrer(id, code, rpps, cle).await
     }
 }
+
+impl pharmarelais_back::medislot::EspacePatient for PartageMediSlot {
+    async fn ordonnances_du_patient(&self, compte: &str) -> Vec<pharmarelais_back::modele::OrdonnancePatient> {
+        self.0.ordonnances_du_patient(compte).await
+    }
+}

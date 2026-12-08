@@ -1,0 +1,50 @@
+<section class="carte">
+  <h1>Mon espace MediSlot</h1>
+
+  <form (submit)="seConnecter($event)" novalidate>
+    <label for="identifiant">Identifiant</label>
+    <input
+      id="identifiant"
+      name="username"
+      type="text"
+      autocomplete="username"
+      autocapitalize="none"
+      spellcheck="false"
+      required
+      [value]="identifiant()"
+      (input)="saisir('identifiant', $event)"
+    />
+
+    <label for="mot-de-passe">Mot de passe</label>
+    <input
+      id="mot-de-passe"
+      name="password"
+      type="password"
+      autocomplete="current-password"
+      required
+      [value]="motDePasse()"
+      (input)="saisir('motDePasse', $event)"
+      [attr.aria-invalid]="erreur() ? true : null"
+      aria-describedby="message-connexion"
+    />
+
+    <p id="message-connexion" class="erreur" role="alert" aria-live="assertive">
+      @if (erreur(); as message) {
+        {{ message }}
+        @if (decompte.actif()) {
+          <span class="decompte">Nouvel essai possible dans {{ decompte.secondes() }} s.</span>
+        }
+      }
+    </p>
+
+    <button type="submit" class="principal" [disabled]="!boutonActif()">
+      @if (decompte.actif()) {
+        Réessayer dans {{ decompte.secondes() }} s
+      } @else if (enCours()) {
+        Connexion…
+      } @else {
+        Se connecter
+      }
+    </button>
+  </form>
+</section>
