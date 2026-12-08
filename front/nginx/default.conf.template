@@ -1,0 +1,38 @@
+# Modèle traité au démarrage par l'image nginx : ${API_URL} est remplacé par sa valeur.
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+
+    # API : relayée telle quelle vers le back PharmaRelais, qui pose ses propres en-têtes.
+    location ^~ /api/ {
+        proxy_pass ${API_URL};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Fichiers avec empreinte dans le nom : cache long.
+    location ~* \.(?:js|css|ico)$ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    # Application : toute adresse inconnue sert index.html, le routeur Angular décide
+    # (/comptoir/ordonnance rechargée -> retour à /comptoir).
+    location / {
+        try_files $uri /index.html;
+        add_header Cache-Control "no-store" always;
+        # CSP stricte : aucun script ni police externe, aucune requête hors de l'origine.
+        # 'unsafe-inline' pour les styles seulement : Angular insère les styles des composants.
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "no-referrer" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    }
+}
