@@ -9,6 +9,7 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode, header};
 use chrono::{DateTime, FixedOffset};
 use http_body_util::BodyExt;
+use pharmarelais_back::comptes::Comptes;
 use pharmarelais_back::medislot::memoire::{MediSlotMemoire, jeu_de_demo};
 use pharmarelais_back::session::Sessions;
 use pharmarelais_back::{Etat, Horloge, application, code};
@@ -36,7 +37,7 @@ fn horloge_fixe(iso: &'static str) -> Horloge {
 fn app_le(iso: &'static str) -> Router {
     let horloge = horloge_fixe(iso);
     let medislot = MediSlotMemoire::new(jeu_de_demo(), horloge.clone());
-    application(Arc::new(Etat::new(medislot, Sessions::demo(), horloge)))
+    application(Arc::new(Etat::new(medislot, Comptes::default(), Sessions::default().avec_jetons_de_test(), horloge)))
 }
 
 fn app() -> Router {
@@ -195,6 +196,10 @@ async fn f8_session_obligatoire() {
     assert_probleme(&r, 401, "/erreurs/session");
     let r = envoyer(&app, "GET", "/api/comptoir/moi", Some("SESSION=inconnue"), None).await;
     assert_probleme(&r, 401, "/erreurs/session");
+    // Les en-têtes de sécurité du contrat sont aussi sur les erreurs.
+    assert_eq!(r.entetes[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
+    assert_eq!(r.entetes["cross-origin-resource-policy"], "same-origin");
+    assert_eq!(r.entetes[header::CACHE_CONTROL], "no-store");
     // Plusieurs cookies : on trouve bien SESSION.
     let r = envoyer(&app, "GET", "/api/comptoir/moi", Some("theme=sombre; SESSION=essai"), None).await;
     assert_eq!(r.status, StatusCode::OK);
@@ -307,7 +312,7 @@ async fn f21_annulee_et_expiree_sont_distinctes() {
 async fn f21_annulation_entre_la_recherche_et_la_delivrance() {
     let horloge = horloge_fixe("2026-12-09T10:42:00+01:00");
     let medislot = Arc::new(MediSlotMemoire::new(jeu_de_demo(), horloge.clone()));
-    let etat = Arc::new(Etat::new(PartageMediSlot(medislot.clone()), Sessions::demo(), horloge));
+    let etat = Arc::new(Etat::new(PartageMediSlot(medislot.clone()), Comptes::default(), Sessions::default().avec_jetons_de_test(), horloge));
     let app = application(etat);
 
     assert_eq!(rechercher(&app, PHARMACIEN, CODE_CAMILLE).await.status, StatusCode::OK);

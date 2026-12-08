@@ -30,6 +30,10 @@ impl Probleme {
         Self::nouveau(401, "/erreurs/session", "Reconnectez-vous")
     }
 
+    pub fn identifiants() -> Self {
+        Self::nouveau(401, "/erreurs/identifiants", "Identifiant ou mot de passe incorrect.")
+    }
+
     pub fn role() -> Self {
         Self::nouveau(403, "/erreurs/role", "Seul un pharmacien peut valider la délivrance.")
     }
@@ -74,6 +78,13 @@ impl Probleme {
         Self {
             retry_after: Some(secondes.max(1)),
             ..Self::nouveau(429, "/erreurs/trop-d-essais", "Trop de codes incorrects. Réessayez dans une minute.")
+        }
+    }
+
+    pub fn trop_de_connexions(secondes: u64) -> Self {
+        Self {
+            retry_after: Some(secondes.max(1)),
+            ..Self::nouveau(429, "/erreurs/trop-d-essais", "Trop d'essais de connexion. Réessayez dans une minute.")
         }
     }
 

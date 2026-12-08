@@ -4,7 +4,9 @@
 //! `pharmarelais-comptoir.openapi.json`). Seul ce back parle à MediSlot.
 
 pub mod code;
+pub mod comptes;
 pub mod comptoir;
+pub mod connexion;
 pub mod journal;
 pub mod limite;
 pub mod medislot;
@@ -21,6 +23,7 @@ use axum::response::Response;
 use axum::routing::{get, post};
 use chrono::{DateTime, FixedOffset, Local, NaiveDate};
 
+use comptes::Comptes;
 use journal::Journal;
 use limite::Limiteur;
 use medislot::MediSlot;
@@ -36,6 +39,7 @@ pub fn horloge_systeme() -> Horloge {
 
 pub struct Etat<M> {
     pub medislot: M,
+    pub comptes: Comptes,
     pub sessions: Sessions,
     pub limiteur: Limiteur,
     pub journal: Journal,
@@ -43,9 +47,10 @@ pub struct Etat<M> {
 }
 
 impl<M> Etat<M> {
-    pub fn new(medislot: M, sessions: Sessions, horloge: Horloge) -> Self {
+    pub fn new(medislot: M, comptes: Comptes, sessions: Sessions, horloge: Horloge) -> Self {
         Self {
             medislot,
+            comptes,
             sessions,
             limiteur: Limiteur::default(),
             journal: Journal::new(horloge.clone()),
@@ -66,6 +71,8 @@ impl<M> FromRef<Arc<Etat<M>>> for Sessions {
 
 pub fn application<M: MediSlot>(etat: Arc<Etat<M>>) -> Router {
     Router::new()
+        .route("/api/comptoir/connexion", post(connexion::connexion::<M>))
+        .route("/api/comptoir/deconnexion", post(connexion::deconnexion::<M>))
         .route("/api/comptoir/moi", get(comptoir::moi))
         .route("/api/comptoir/recherche", post(comptoir::recherche::<M>))
         .route("/api/comptoir/ordonnances/{id}/delivrance", post(comptoir::delivrance::<M>))
