@@ -1,0 +1,39 @@
+# PharmaRelais : front du comptoir + back, en conteneurs.
+#
+#   docker compose up --build              -> http://localhost:8080 (front + back Rust)
+#   API_URL=http://prism:4010 docker compose --profile prism up --build
+#                                          -> même front, branché sur Prism (serveur simulé)
+#
+# Seul le front est publié, et seulement sur la machine (127.0.0.1) : l'API n'est jointe
+# que par nginx, depuis la même origine que le front.
+
+services:
+  back:
+    build: ./back
+    environment:
+      ADRESSE: 0.0.0.0:4010
+      RUST_LOG: info
+    expose:
+      - "4010"
+    restart: unless-stopped
+
+  front:
+    build: ./front
+    environment:
+      API_URL: ${API_URL:-http://back:4010}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - back
+    restart: unless-stopped
+
+  # Serveur simulé, à la place du back : voir l'en-tête de ce fichier.
+  prism:
+    image: stoplight/prism:5
+    profiles: ["prism"]
+    # --multiprocess=false : l'image 5.15 plante sinon au démarrage (TypeError … 'isPrimary').
+    command: mock --multiprocess=false -h 0.0.0.0 -p 4010 /contrat/pharmarelais-comptoir.openapi.json
+    volumes:
+      - ./pharmarelais-comptoir.openapi.json:/contrat/pharmarelais-comptoir.openapi.json:ro
+    expose:
+      - "4010"
