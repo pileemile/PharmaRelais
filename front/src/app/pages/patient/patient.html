@@ -1,0 +1,81 @@
+<div class="entete-page">
+  <h1>Mes ordonnances</h1>
+  <button type="button" class="secondaire" (click)="seDeconnecter()">Se déconnecter</button>
+</div>
+
+@if (erreur(); as message) {
+  <p class="bandeau alerte" role="alert">{{ message }}</p>
+}
+
+@if (ordonnances(); as liste) {
+  @for (o of liste; track o.id) {
+    @let badge = badges[o.statut];
+    <article class="carte ordonnance">
+      <div class="titre">
+        <h2>Ordonnance du {{ dateFr(o.emiseLe) }}</h2>
+        <span [class]="'badge ' + badge.ton">{{ libelleBadge(o, badge.texte) }}</span>
+      </div>
+      <p class="doux">{{ o.prescripteur.nom }} · {{ o.prescripteur.specialite }}</p>
+
+      @if (o.code && justeDelivrees().has(o.id)) {
+        <div class="bandeau succes" role="status">
+          <p class="fort">
+            Délivrance {{ o.renouvellement.effectuees }} sur
+            {{ o.renouvellement.total }} enregistrée
+          </p>
+          <p>Gardez ce QR code : il servira pour la délivrance suivante.</p>
+        </div>
+      }
+
+      <div class="corps">
+        <ul class="lignes">
+          @for (ligne of o.lignes; track $index) {
+            <li>
+              <span class="fort">{{ ligne.medicament }}</span>
+              <span class="doux">{{ ligne.posologie }} · {{ ligne.duree }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="code" aria-live="polite">
+          @if (o.code; as code) {
+            <app-qr-code
+              class="qr"
+              [texte]="code"
+              libelle="QR code de l'ordonnance, il contient le code"
+            />
+            <p class="etiquette">Code de l'ordonnance</p>
+            <p class="valeur">{{ afficher(code) }}</p>
+            <p class="doux">Valable jusqu'au {{ dateFr(o.valableJusquAu) }}</p>
+            @if (o.renouvellement.total > 1) {
+              <p class="doux">
+                Délivrances : {{ o.renouvellement.effectuees }} sur {{ o.renouvellement.total }}
+              </p>
+              @if (o.renouvellement.effectuees > 0 && o.delivreeLe) {
+                <p class="doux">Dernière délivrance le {{ dateHeureFr(o.delivreeLe) }}</p>
+                <p class="doux">Suivante à partir du {{ dateFr(o.renouvellement.prochaineDes) }}</p>
+              }
+            }
+          } @else {
+            <div class="detruit" role="status">
+              <p class="fort">
+                {{
+                  justeDetruits().has(o.id) ? "Ce QR code vient d'être détruit" : 'QR code détruit'
+                }}
+              </p>
+              <p>{{ raisonDestruction(o) }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (o.code) {
+        <p class="aide">Présentez ce code ou le QR code dans la pharmacie de votre choix.</p>
+      }
+    </article>
+  } @empty {
+    <p class="carte">Aucune ordonnance pour le moment.</p>
+  }
+} @else if (!erreur()) {
+  <p class="doux">Chargement…</p>
+}

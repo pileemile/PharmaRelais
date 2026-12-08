@@ -86,3 +86,41 @@ pub struct ResultatDelivrance {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub prochaine_des: Option<NaiveDate>,
 }
+
+/// Où en est l'ordonnance, vu par la patiente (écran 2).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum StatutPatient {
+    ADelivrer,
+    ARenouveler,
+    Delivree,
+    Expiree,
+    Annulee,
+}
+
+impl StatutPatient {
+    /// Statut final : le code ne sert plus, son QR code est détruit.
+    pub fn est_final(self) -> bool {
+        matches!(self, Self::Delivree | Self::Expiree | Self::Annulee)
+    }
+}
+
+/// Une ordonnance dans l'espace de la patiente (écran 2). Ni téléphone, ni motif.
+/// `code` (ce que contient le QR code) n'est présent que tant qu'il peut servir :
+/// délivrée, expirée ou annulée, il est effacé et le QR code est détruit.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OrdonnancePatient {
+    pub id: Uuid,
+    pub prescripteur: Prescripteur,
+    pub emise_le: NaiveDate,
+    pub valable_jusqu_au: NaiveDate,
+    pub lignes: Vec<Ligne>,
+    pub renouvellement: Renouvellement,
+    pub statut: StatutPatient,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    /// Date et heure de la dernière délivrance (sans nom de pharmacie).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delivree_le: Option<DateTime<FixedOffset>>,
+}

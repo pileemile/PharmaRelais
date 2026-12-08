@@ -24,5 +24,18 @@ export const routes: Routes = [
     title: 'Connexion · PharmaRelais',
     loadComponent: () => import('./pages/connexion/connexion').then((m) => m.ConnexionPage),
   },
+  // Écran 2 · espace patient MediSlot (simulé) : sans identifiant d'ordonnance dans l'adresse.
+  {
+    path: 'patient',
+    pathMatch: 'full',
+    title: 'Mes ordonnances · MediSlot',
+    loadComponent: () => import('./pages/patient/patient').then((m) => m.PatientPage),
+  },
+  {
+    path: 'patient/connexion',
+    title: 'Connexion · MediSlot',
+    loadComponent: () =>
+      import('./pages/patient-connexion/patient-connexion').then((m) => m.PatientConnexionPage),
+  },
   { path: '**', redirectTo: 'comptoir' },
 ];
