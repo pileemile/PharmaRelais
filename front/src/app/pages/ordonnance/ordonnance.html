@@ -1,0 +1,86 @@
+@let o = ord();
+@let r = renouv();
+
+<section class="carte">
+  <div class="titre">
+    <h1>Ordonnance</h1>
+    <span [class]="'badge ' + badge().ton">{{ badge().texte }}</span>
+  </div>
+
+  <div class="blocs">
+    <div class="bloc">
+      <h2>Patient</h2>
+      <p class="fort">{{ o.patient.prenom }} {{ o.patient.nom }}</p>
+      <p>Date de naissance : {{ dateFr(o.patient.dateNaissance) }}</p>
+    </div>
+
+    <div class="bloc">
+      <h2>Prescripteur</h2>
+      <p class="fort">{{ o.prescripteur.nom }}, {{ o.prescripteur.specialite }}</p>
+      <p>RPPS {{ o.prescripteur.rpps }}</p>
+      <p>Émise le {{ dateFr(o.emiseLe) }} · valable jusqu'au {{ dateFr(o.valableJusquAu) }}</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Médicament</th>
+        <th scope="col">Posologie</th>
+        <th scope="col">Durée</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (ligne of o.lignes; track $index) {
+        <tr>
+          <td>{{ ligne.medicament }}</td>
+          <td>{{ ligne.posologie }}</td>
+          <td>{{ ligne.duree }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (r.renouvelable) {
+    <div class="renouvellement">
+      <p>{{ r.libelle }}</p>
+      <progress [max]="r.total" [value]="o.renouvellement.effectuees" [attr.aria-label]="r.libelle"></progress>
+    </div>
+  }
+
+  @if (r.bandeau && !succes() && !probleme()) {
+    <p class="bandeau alerte" role="status">{{ r.bandeau }}</p>
+  }
+
+  <div aria-live="polite">
+    @if (succes(); as message) {
+      <p class="bandeau succes" role="status">{{ message }}</p>
+    }
+    @if (probleme(); as p) {
+      <div class="bandeau" [class.danger]="p.status === 410" [class.alerte]="p.status !== 410" role="alert">
+        <p class="fort">{{ p.title }}</p>
+        @if (p.detail) {
+          <p>{{ p.detail }}</p>
+        }
+        @if (decompte.actif()) {
+          <p>Nouvel essai possible dans {{ decompte.secondes() }} s.</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="button" class="secondaire" (click)="retour()">Retour</button>
+    @if (boutonVisible()) {
+      @if (moi()?.role === 'PHARMACIEN') {
+        <button type="button" class="principal" (click)="agir()" [disabled]="enCours() || decompte.actif()">
+          {{ enCours() ? 'Délivrance…' : 'Délivrer' + r.suffixeBouton }}
+        </button>
+      } @else {
+        <button type="button" class="principal" (click)="agir()" [disabled]="enCours() || decompte.actif()">
+          {{ enCours() ? 'Envoi…' : 'Demander la validation' }}
+        </button>
+      }
+    }
+  </div>
+</section>

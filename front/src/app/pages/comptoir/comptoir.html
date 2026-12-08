@@ -1,0 +1,53 @@
+<section class="carte">
+  <h1>Retrouver une ordonnance</h1>
+
+  <form (submit)="rechercher($event)" novalidate>
+    <label for="code">Code de l'ordonnance</label>
+    <div class="ligne">
+      <input
+        #champ
+        id="code"
+        name="code"
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        placeholder="ex. K7QM 3XWP 9TDA"
+        maxlength="14"
+        [value]="codeAffiche()"
+        (input)="saisir($event)"
+        [attr.aria-invalid]="erreur() ? true : null"
+        aria-describedby="aide-code message-code"
+      />
+      <button type="submit" class="principal" [disabled]="!boutonActif()">
+        @if (decompte.actif()) {
+          Réessayer dans {{ decompte.secondes() }} s
+        } @else if (enCours()) {
+          Recherche…
+        } @else {
+          Rechercher
+        }
+      </button>
+    </div>
+
+    <button type="button" class="secondaire" (click)="scanner()">Scanner le QR code</button>
+
+    <p id="aide-code" class="aide">
+      @if (attenteScan()) {
+        Passez la douchette sur le QR code de la patiente ou du patient.
+      } @else {
+        {{ longueur }} caractères, comme sur l'écran de la patiente ou du patient ({{ code().length }}/{{ longueur }}).
+      }
+    </p>
+
+    <p id="message-code" class="erreur" role="alert" aria-live="assertive">
+      @if (erreur(); as message) {
+        {{ message }}
+        @if (decompte.actif()) {
+          <span class="decompte">Nouvel essai possible dans {{ decompte.secondes() }} s.</span>
+        }
+      }
+    </p>
+  </form>
+</section>
