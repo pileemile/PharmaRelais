@@ -19,7 +19,7 @@
   "tags": [
     {
       "name": "session",
-      "description": "Qui est connecté au poste du comptoir."
+      "description": "Connexion au poste du comptoir et personne connectée."
     },
     {
       "name": "ordonnances",
@@ -32,6 +32,136 @@
     }
   ],
   "paths": {
+    "/api/comptoir/connexion": {
+      "post": {
+        "tags": [
+          "session"
+        ],
+        "operationId": "seConnecter",
+        "summary": "Se connecter au poste du comptoir",
+        "description": "Vérifie l'identifiant et le mot de passe, puis pose le cookie SESSION : jeton aléatoire, HttpOnly, SameSite=Strict, Path=/api, expiré après 30 minutes sans activité. Après 5 mots de passe faux pour un identifiant : 429.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Identifiants"
+              },
+              "example": {
+                "identifiant": "nbenali",
+                "motDePasse": "Bellevue-Pharmacien-2026"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Connecté : cookie SESSION posé.",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Cookie de session.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SESSION=4f9c2a7e1b3d5c8f0a6e9d2b7c4f1a3e5d8b0c6f9a2e4d7b1c3f5a8e0d2b4c6f; HttpOnly; SameSite=Strict; Path=/api; Max-Age=1800; Secure"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Moi"
+                },
+                "examples": {
+                  "pharmacien": {
+                    "summary": "Pharmacien",
+                    "value": {
+                      "nom": "Nadia Benali",
+                      "role": "PHARMACIEN",
+                      "pharmacie": "Pharmacie Bellevue"
+                    }
+                  },
+                  "preparateur": {
+                    "summary": "Préparateur",
+                    "value": {
+                      "nom": "Léo Garcia",
+                      "role": "PREPARATEUR",
+                      "pharmacie": "Pharmacie Bellevue"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalide"
+          },
+          "401": {
+            "description": "Identifiant ou mot de passe incorrect (même réponse dans les deux cas).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Probleme"
+                },
+                "example": {
+                  "type": "/erreurs/identifiants",
+                  "title": "Identifiant ou mot de passe incorrect.",
+                  "status": 401
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Trop de mots de passe faux pour cet identifiant.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Probleme"
+                },
+                "example": {
+                  "type": "/erreurs/trop-d-essais",
+                  "title": "Trop d'essais de connexion. Réessayez dans une minute.",
+                  "status": 429
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/comptoir/deconnexion": {
+      "post": {
+        "tags": [
+          "session"
+        ],
+        "operationId": "seDeconnecter",
+        "summary": "Se déconnecter",
+        "description": "Ferme la session et efface le cookie. Toujours 204, même sans session ouverte.",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Déconnecté.",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Cookie effacé.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SESSION=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0; Secure"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalide"
+          }
+        }
+      }
+    },
     "/api/comptoir/moi": {
       "get": {
         "tags": [
@@ -251,7 +381,7 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "SESSION",
-        "description": "Cookie de session HttpOnly posé par le back PharmaRelais."
+        "description": "Cookie de session posé par POST /api/comptoir/connexion : HttpOnly, SameSite=Strict, Path=/api, Secure."
       }
     },
     "parameters": {
@@ -296,6 +426,30 @@
             "description": "12 caractères, sans 0, O, 1 ni I (environ 60 bits).",
             "pattern": "^[A-HJ-NP-Z2-9]{12}$",
             "example": "K7QM3XWP9TDA"
+          }
+        }
+      },
+      "Identifiants": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identifiant",
+          "motDePasse"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "example": "nbenali"
+          },
+          "motDePasse": {
+            "type": "string",
+            "format": "password",
+            "minLength": 1,
+            "maxLength": 256,
+            "writeOnly": true,
+            "example": "Bellevue-Pharmacien-2026"
           }
         }
       },

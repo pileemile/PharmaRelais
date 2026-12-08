@@ -11,6 +11,7 @@ use crate::session::Connecte;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Evenement {
+    Connexion,
     Recherche { ordonnance: Uuid },
     Delivrance { ordonnance: Uuid, numero: u32 },
     DemandeValidation { ordonnance: Uuid },

@@ -1,0 +1,38 @@
+.carte {
+  max-width: 24rem;
+  margin: 2rem auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+input[type='password'] {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font: inherit;
+}
+
+input[type='password']:focus-visible {
+  outline: 3px solid #4c9aff;
+  outline-offset: 2px;
+}
+
+.erreur {
+  min-height: 1.5rem;
+  color: var(--erreur);
+  font-weight: 600;
+}
+
+.decompte {
+  display: block;
+  font-weight: 400;
+}

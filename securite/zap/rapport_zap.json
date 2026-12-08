@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.1",
-	"@generated": "Tue, 8 Dec 2026 10:43:57",
-	"created": "2026-12-08T10:43:57.566654620Z",
+	"@generated": "Tue, 8 Dec 2026 11:38:37",
+	"created": "2026-12-08T11:38:37.749034548Z",
 	"insights":[
 		{
 			"level": "Info",
@@ -10,7 +10,7 @@
 			"site": "http://host.docker.internal:4010",
 			"key": "insight.code.2xx",
 			"description": "Percentage of responses with status code 2xx",
-			"statistic": "3"
+			"statistic": "32"
 		},
 		{
 			"level": "Info",
@@ -18,7 +18,7 @@
 			"site": "http://host.docker.internal:4010",
 			"key": "insight.code.4xx",
 			"description": "Percentage of responses with status code 4xx",
-			"statistic": "96"
+			"statistic": "67"
 		},
 		{
 			"level": "Info",
@@ -26,7 +26,7 @@
 			"site": "http://host.docker.internal:4010",
 			"key": "insight.endpoint.ctype.application/json",
 			"description": "Percentage of endpoints with content type application/json",
-			"statistic": "10"
+			"statistic": "11"
 		},
 		{
 			"level": "Info",
@@ -34,7 +34,7 @@
 			"site": "http://host.docker.internal:4010",
 			"key": "insight.endpoint.ctype.application/problem+json",
 			"description": "Percentage of endpoints with content type application/problem+json",
-			"statistic": "86"
+			"statistic": "82"
 		},
 		{
 			"level": "Info",
@@ -42,7 +42,7 @@
 			"site": "http://host.docker.internal:4010",
 			"key": "insight.endpoint.method.GET",
 			"description": "Percentage of endpoints with method GET",
-			"statistic": "56"
+			"statistic": "50"
 		},
 		{
 			"level": "Info",
@@ -50,7 +50,7 @@
 			"site": "http://host.docker.internal:4010",
 			"key": "insight.endpoint.method.POST",
 			"description": "Percentage of endpoints with method POST",
-			"statistic": "43"
+			"statistic": "50"
 		},
 		{
 			"level": "Info",
@@ -58,7 +58,7 @@
 			"site": "http://host.docker.internal:4010",
 			"key": "insight.endpoint.total",
 			"description": "Count of total endpoints",
-			"statistic": "30"
+			"statistic": "34"
 		}
 	],
 	"site":[ 
@@ -79,7 +79,7 @@
 					"desc": "<p>Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.</p>",
 					"instances":[ 
 						{
-							"id": "494",
+							"id": "388",
 							"uri": "http://host.docker.internal:4010/api/comptoir/moi",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/moi",
 							"method": "GET",
@@ -89,7 +89,17 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						},
 						{
-							"id": "493",
+							"id": "392",
+							"uri": "http://host.docker.internal:4010/api/comptoir/deconnexion",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/deconnexion",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "382",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/delivrance",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/delivrance ()({code})",
 							"method": "POST",
@@ -99,7 +109,7 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						},
 						{
-							"id": "495",
+							"id": "379",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/demande-validation",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/demande-validation ()({code})",
 							"method": "POST",
@@ -109,7 +119,7 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						},
 						{
-							"id": "498",
+							"id": "385",
 							"uri": "http://host.docker.internal:4010/api/comptoir/recherche",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/recherche ()({code})",
 							"method": "POST",
@@ -119,14 +129,14 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						}
 					],
-					"count": "4",
-					"systemic": false,
+					"count": "5",
+					"systemic": true,
 					"solution": "<p>Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).</p><p>Configure the \"Access-Control-Allow-Origin\" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.</p>",
 					"otherinfo": "<p>The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.</p>",
 					"reference": "<p>https://vulncat.fortify.com/en/detail?category=HTML5&subcategory=Overly%20Permissive%20CORS%20Policy</p>",
 					"cweid": "264",
 					"wascid": "14",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "10021",
@@ -139,7 +149,7 @@
 					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
 					"instances":[ 
 						{
-							"id": "496",
+							"id": "400",
 							"uri": "http://host.docker.internal:4010/api/comptoir/moi",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/moi",
 							"method": "GET",
@@ -149,7 +159,17 @@
 							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
 						},
 						{
-							"id": "497",
+							"id": "406",
+							"uri": "http://host.docker.internal:4010/api/comptoir/connexion",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/connexion ()({identifiant,motDePasse})",
+							"method": "POST",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "399",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/delivrance",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/delivrance ()({code})",
 							"method": "POST",
@@ -159,7 +179,7 @@
 							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
 						},
 						{
-							"id": "499",
+							"id": "398",
 							"uri": "http://host.docker.internal:4010/api/comptoir/recherche",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/recherche ()({code})",
 							"method": "POST",
@@ -169,14 +189,14 @@
 							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
 						}
 					],
-					"count": "3",
+					"count": "4",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
 					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
 					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://community.owasp.org/Security_Headers</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "100000",
@@ -199,7 +219,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "366",
+							"id": "383",
 							"uri": "http://host.docker.internal:4010/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/",
 							"method": "GET",
@@ -210,8 +230,8 @@
 						},
 						{
 							"id": "0",
-							"uri": "http://host.docker.internal:4010/3172540450344318014",
-							"nodeName": "http:\/\/host.docker.internal:4010\/3172540450344318014",
+							"uri": "http://host.docker.internal:4010/2960744741273425799",
+							"nodeName": "http:\/\/host.docker.internal:4010\/2960744741273425799",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -229,7 +249,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "369",
+							"id": "387",
 							"uri": "http://host.docker.internal:4010/api/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/",
 							"method": "GET",
@@ -240,8 +260,8 @@
 						},
 						{
 							"id": "1",
-							"uri": "http://host.docker.internal:4010/api/5072610676028314044",
-							"nodeName": "http:\/\/host.docker.internal:4010\/api\/5072610676028314044",
+							"uri": "http://host.docker.internal:4010/api/7779322902498670391",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/7779322902498670391",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -249,7 +269,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "7",
+							"id": "8",
 							"uri": "http://host.docker.internal:4010/api/comptoir",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir",
 							"method": "GET",
@@ -259,7 +279,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "372",
+							"id": "389",
 							"uri": "http://host.docker.internal:4010/api/comptoir/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/",
 							"method": "GET",
@@ -270,8 +290,8 @@
 						},
 						{
 							"id": "2",
-							"uri": "http://host.docker.internal:4010/api/comptoir/715298179999687910",
-							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/715298179999687910",
+							"uri": "http://host.docker.internal:4010/api/comptoir/5836970893621182864",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/5836970893621182864",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -279,7 +299,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "371",
+							"id": "485",
+							"uri": "http://host.docker.internal:4010/api/comptoir/actuator/health",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "391",
 							"uri": "http://host.docker.internal:4010/api/comptoir/moi/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/moi\/",
 							"method": "GET",
@@ -289,7 +319,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "8",
+							"id": "13",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances",
 							"method": "GET",
@@ -299,7 +329,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "374",
+							"id": "395",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/",
 							"method": "GET",
@@ -309,7 +339,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "12",
+							"id": "3",
+							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/674005640460269124",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/674005640460269124",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40",
 							"method": "GET",
@@ -319,7 +359,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "375",
+							"id": "402",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/",
 							"method": "GET",
@@ -330,8 +370,8 @@
 						},
 						{
 							"id": "4",
-							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/1390847837153690703",
-							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/1390847837153690703",
+							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/227310648414865629",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/227310648414865629",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -339,27 +379,37 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "447",
-							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/actuator/health",
-							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/actuator\/health",
-							"method": "GET",
+							"id": "151",
+							"uri": "http://host.docker.internal:4010/api/comptoir/connexion",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/connexion ()({identifiant,motDePasse})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "375",
+							"uri": "http://host.docker.internal:4010/api/comptoir/connexion/",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/connexion\/ ()({identifiant,motDePasse})",
+							"method": "POST",
 							"param": "",
 							"attack": "",
 							"evidence": "404",
 							"otherinfo": ""
 						},
 						{
-							"id": "3",
-							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/8183558466783737418",
-							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/8183558466783737418",
-							"method": "GET",
+							"id": "377",
+							"uri": "http://host.docker.internal:4010/api/comptoir/deconnexion/",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/deconnexion\/",
+							"method": "POST",
 							"param": "",
 							"attack": "",
 							"evidence": "404",
 							"otherinfo": ""
 						},
 						{
-							"id": "10",
+							"id": "9",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/delivrance",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/delivrance ()({code})",
 							"method": "POST",
@@ -369,7 +419,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "365",
+							"id": "376",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/delivrance/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/delivrance\/ ()({code})",
 							"method": "POST",
@@ -379,7 +429,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "11",
+							"id": "10",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/demande-validation",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/demande-validation ()({code})",
 							"method": "POST",
@@ -389,7 +439,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "362",
+							"id": "380",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/demande-validation/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/demande-validation\/ ()({code})",
 							"method": "POST",
@@ -399,7 +449,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "9",
+							"id": "7",
 							"uri": "http://host.docker.internal:4010/api/comptoir/recherche",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/recherche ()({code})",
 							"method": "POST",
@@ -409,7 +459,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "363",
+							"id": "381",
 							"uri": "http://host.docker.internal:4010/api/comptoir/recherche/",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/recherche\/ ()({code})",
 							"method": "POST",
@@ -419,9 +469,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "269",
+							"id": "276",
 							"uri": "http://host.docker.internal:4010/computeMetadata/v1/",
-							"nodeName": "http:\/\/host.docker.internal:4010\/computeMetadata\/v1\/ ()({code})",
+							"nodeName": "http:\/\/host.docker.internal:4010\/computeMetadata\/v1\/ ()({identifiant,motDePasse})",
 							"method": "POST",
 							"param": "",
 							"attack": "",
@@ -429,9 +479,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "262",
+							"id": "266",
 							"uri": "http://host.docker.internal:4010/latest/meta-data/",
-							"nodeName": "http:\/\/host.docker.internal:4010\/latest\/meta-data\/ ()({code})",
+							"nodeName": "http:\/\/host.docker.internal:4010\/latest\/meta-data\/ ()({identifiant,motDePasse})",
 							"method": "POST",
 							"param": "",
 							"attack": "",
@@ -439,9 +489,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "301",
+							"id": "315",
 							"uri": "http://host.docker.internal:4010/metadata/instance",
-							"nodeName": "http:\/\/host.docker.internal:4010\/metadata\/instance ()({code})",
+							"nodeName": "http:\/\/host.docker.internal:4010\/metadata\/instance ()({identifiant,motDePasse})",
 							"method": "POST",
 							"param": "",
 							"attack": "",
@@ -449,19 +499,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "306",
+							"id": "318",
 							"uri": "http://host.docker.internal:4010/metadata/v1",
-							"nodeName": "http:\/\/host.docker.internal:4010\/metadata\/v1 ()({code})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "404",
-							"otherinfo": ""
-						},
-						{
-							"id": "280",
-							"uri": "http://host.docker.internal:4010/opc/v1/instance/",
-							"nodeName": "http:\/\/host.docker.internal:4010\/opc\/v1\/instance\/ ()({code})",
+							"nodeName": "http:\/\/host.docker.internal:4010\/metadata\/v1 ()({identifiant,motDePasse})",
 							"method": "POST",
 							"param": "",
 							"attack": "",
@@ -470,8 +510,8 @@
 						},
 						{
 							"id": "286",
-							"uri": "http://host.docker.internal:4010/opc/v2/instance/",
-							"nodeName": "http:\/\/host.docker.internal:4010\/opc\/v2\/instance\/ ()({code})",
+							"uri": "http://host.docker.internal:4010/opc/v1/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4010\/opc\/v1\/instance\/ ()({identifiant,motDePasse})",
 							"method": "POST",
 							"param": "",
 							"attack": "",
@@ -479,9 +519,19 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "311",
+							"id": "297",
+							"uri": "http://host.docker.internal:4010/opc/v2/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4010\/opc\/v2\/instance\/ ()({identifiant,motDePasse})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "324",
 							"uri": "http://host.docker.internal:4010/openstack/latest/meta_data.json",
-							"nodeName": "http:\/\/host.docker.internal:4010\/openstack\/latest\/meta_data.json ()({code})",
+							"nodeName": "http:\/\/host.docker.internal:4010\/openstack\/latest\/meta_data.json ()({identifiant,motDePasse})",
 							"method": "POST",
 							"param": "",
 							"attack": "",
@@ -489,14 +539,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "30",
+					"count": "33",
 					"systemic": false,
 					"solution": "",
 					"otherinfo": "",
 					"reference": "",
 					"cweid": "388",
 					"wascid": "20",
-					"sourceid": "20"
+					"sourceid": "22"
 				},
 				{
 					"pluginid": "10049",
@@ -509,7 +559,7 @@
 					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
 					"instances":[ 
 						{
-							"id": "503",
+							"id": "393",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/demande-validation",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/demande-validation ()({code})",
 							"method": "POST",
@@ -526,7 +576,37 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "9"
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "396",
+							"uri": "http://host.docker.internal:4010/api/comptoir/connexion",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/connexion ()({identifiant,motDePasse})",
+							"method": "POST",
+							"param": "SESSION",
+							"attack": "",
+							"evidence": "SESSION",
+							"otherinfo": "cookie:SESSION"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:SESSION</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "10049",
@@ -539,7 +619,7 @@
 					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
 					"instances":[ 
 						{
-							"id": "502",
+							"id": "403",
 							"uri": "http://host.docker.internal:4010/api/comptoir/moi",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/moi",
 							"method": "GET",
@@ -549,7 +629,27 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "500",
+							"id": "407",
+							"uri": "http://host.docker.internal:4010/api/comptoir/connexion",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/connexion ()({identifiant,motDePasse})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "397",
+							"uri": "http://host.docker.internal:4010/api/comptoir/deconnexion",
+							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/deconnexion",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "405",
 							"uri": "http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/delivrance",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/ordonnances\/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40\/delivrance ()({code})",
 							"method": "POST",
@@ -559,7 +659,7 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "501",
+							"id": "404",
 							"uri": "http://host.docker.internal:4010/api/comptoir/recherche",
 							"nodeName": "http:\/\/host.docker.internal:4010\/api\/comptoir\/recherche ()({code})",
 							"method": "POST",
@@ -569,14 +669,14 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						}
 					],
-					"count": "3",
+					"count": "5",
 					"systemic": false,
 					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
 					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "1"
+					"sourceid": "6"
 				}
 			]
 		}

@@ -10,7 +10,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | High | 0 |
 | Medium | 1 |
 | Low | 1 |
-| Informational | 3 |
+| Informational | 4 |
 
 
 
@@ -19,13 +19,13 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
-| Info | Informational | http://host.docker.internal:4010 | Percentage of responses with status code 2xx | 3 % |
-| Info | Informational | http://host.docker.internal:4010 | Percentage of responses with status code 4xx | 96 % |
-| Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with content type application/json | 10 % |
-| Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with content type application/problem+json | 86 % |
-| Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with method GET | 56 % |
-| Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with method POST | 43 % |
-| Info | Informational | http://host.docker.internal:4010 | Count of total endpoints | 30    |
+| Info | Informational | http://host.docker.internal:4010 | Percentage of responses with status code 2xx | 32 % |
+| Info | Informational | http://host.docker.internal:4010 | Percentage of responses with status code 4xx | 67 % |
+| Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with content type application/json | 11 % |
+| Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with content type application/problem+json | 82 % |
+| Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with method GET | 50 % |
+| Info | Informational | http://host.docker.internal:4010 | Percentage of endpoints with method POST | 50 % |
+| Info | Informational | http://host.docker.internal:4010 | Count of total endpoints | 34    |
 
 
 
@@ -37,11 +37,12 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Name | Risk Level | Number of Instances |
 | --- | --- | --- |
-| Cross-Domain Misconfiguration | Medium | 4 |
-| X-Content-Type-Options Header Missing | Low | 3 |
-| A Client Error response code was returned by the server | Informational | 30 |
+| Cross-Domain Misconfiguration | Medium | Systemic |
+| X-Content-Type-Options Header Missing | Low | 4 |
+| A Client Error response code was returned by the server | Informational | 33 |
 | Non-Storable Content | Informational | 1 |
-| Storable and Cacheable Content | Informational | 3 |
+| Session Management Response Identified | Informational | 1 |
+| Storable and Cacheable Content | Informational | 5 |
 
 
 
@@ -63,6 +64,13 @@ Web browser data loading may be possible, due to a Cross Origin Resource Sharing
 * URL: http://host.docker.internal:4010/api/comptoir/moi
   * Node Name: `http://host.docker.internal:4010/api/comptoir/moi`
   * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `Access-Control-Allow-Origin: *`
+  * Other Info: `The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.`
+* URL: http://host.docker.internal:4010/api/comptoir/deconnexion
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/deconnexion`
+  * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `Access-Control-Allow-Origin: *`
@@ -89,8 +97,8 @@ Web browser data loading may be possible, due to a Cross Origin Resource Sharing
   * Evidence: `Access-Control-Allow-Origin: *`
   * Other Info: `The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.`
 
+Instances: Systemic
 
-Instances: 4
 
 ### Solution
 
@@ -128,6 +136,14 @@ The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. T
   * Evidence: ``
   * Other Info: `This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
 At "High" threshold this scan rule will not alert on client or server error responses.`
+* URL: http://host.docker.internal:4010/api/comptoir/connexion
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/connexion ()({identifiant,motDePasse})`
+  * Method: `POST`
+  * Parameter: `x-content-type-options`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: `This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At "High" threshold this scan rule will not alert on client or server error responses.`
 * URL: http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/delivrance
   * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/delivrance ()({code})`
   * Method: `POST`
@@ -146,7 +162,7 @@ At "High" threshold this scan rule will not alert on client or server error resp
 At "High" threshold this scan rule will not alert on client or server error responses.`
 
 
-Instances: 3
+Instances: 4
 
 ### Solution
 
@@ -193,8 +209,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/3172540450344318014
-  * Node Name: `http://host.docker.internal:4010/3172540450344318014`
+* URL: http://host.docker.internal:4010/2960744741273425799
+  * Node Name: `http://host.docker.internal:4010/2960744741273425799`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -214,8 +230,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/5072610676028314044
-  * Node Name: `http://host.docker.internal:4010/api/5072610676028314044`
+* URL: http://host.docker.internal:4010/api/7779322902498670391
+  * Node Name: `http://host.docker.internal:4010/api/7779322902498670391`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -235,8 +251,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/comptoir/715298179999687910
-  * Node Name: `http://host.docker.internal:4010/api/comptoir/715298179999687910`
+* URL: http://host.docker.internal:4010/api/comptoir/5836970893621182864
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/5836970893621182864`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `404`
+  * Other Info: ``
+* URL: http://host.docker.internal:4010/api/comptoir/actuator/health
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/actuator/health`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -263,6 +286,13 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
+* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/674005640460269124
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/674005640460269124`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `404`
+  * Other Info: ``
 * URL: http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40
   * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40`
   * Method: `GET`
@@ -277,23 +307,30 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/1390847837153690703
-  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/1390847837153690703`
+* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/227310648414865629
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/227310648414865629`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/actuator/health
-  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/actuator/health`
-  * Method: `GET`
+* URL: http://host.docker.internal:4010/api/comptoir/connexion
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/connexion ()({identifiant,motDePasse})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `400`
+  * Other Info: ``
+* URL: http://host.docker.internal:4010/api/comptoir/connexion/
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/connexion/ ()({identifiant,motDePasse})`
+  * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://host.docker.internal:4010/api/comptoir/ordonnances/8183558466783737418
-  * Node Name: `http://host.docker.internal:4010/api/comptoir/ordonnances/8183558466783737418`
-  * Method: `GET`
+* URL: http://host.docker.internal:4010/api/comptoir/deconnexion/
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/deconnexion/`
+  * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
@@ -341,49 +378,49 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Evidence: `404`
   * Other Info: ``
 * URL: http://host.docker.internal:4010/computeMetadata/v1/
-  * Node Name: `http://host.docker.internal:4010/computeMetadata/v1/ ()({code})`
+  * Node Name: `http://host.docker.internal:4010/computeMetadata/v1/ ()({identifiant,motDePasse})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
 * URL: http://host.docker.internal:4010/latest/meta-data/
-  * Node Name: `http://host.docker.internal:4010/latest/meta-data/ ()({code})`
+  * Node Name: `http://host.docker.internal:4010/latest/meta-data/ ()({identifiant,motDePasse})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
 * URL: http://host.docker.internal:4010/metadata/instance
-  * Node Name: `http://host.docker.internal:4010/metadata/instance ()({code})`
+  * Node Name: `http://host.docker.internal:4010/metadata/instance ()({identifiant,motDePasse})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
 * URL: http://host.docker.internal:4010/metadata/v1
-  * Node Name: `http://host.docker.internal:4010/metadata/v1 ()({code})`
+  * Node Name: `http://host.docker.internal:4010/metadata/v1 ()({identifiant,motDePasse})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
 * URL: http://host.docker.internal:4010/opc/v1/instance/
-  * Node Name: `http://host.docker.internal:4010/opc/v1/instance/ ()({code})`
+  * Node Name: `http://host.docker.internal:4010/opc/v1/instance/ ()({identifiant,motDePasse})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
 * URL: http://host.docker.internal:4010/opc/v2/instance/
-  * Node Name: `http://host.docker.internal:4010/opc/v2/instance/ ()({code})`
+  * Node Name: `http://host.docker.internal:4010/opc/v2/instance/ ()({identifiant,motDePasse})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
 * URL: http://host.docker.internal:4010/openstack/latest/meta_data.json
-  * Node Name: `http://host.docker.internal:4010/openstack/latest/meta_data.json ()({code})`
+  * Node Name: `http://host.docker.internal:4010/openstack/latest/meta_data.json ()({identifiant,motDePasse})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -391,7 +428,7 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Other Info: ``
 
 
-Instances: 30
+Instances: 33
 
 ### Solution
 
@@ -459,6 +496,40 @@ It must have a status code that is defined as cacheable by default (200, 203, 20
 
 #### Source ID: 3
 
+### [ Session Management Response Identified ](https://www.zaproxy.org/docs/alerts/10112/)
+
+
+
+##### Informational (Medium)
+
+### Description
+
+The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to "Auto-Detect" then this rule will change the session management to use the tokens identified.
+
+* URL: http://host.docker.internal:4010/api/comptoir/connexion
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/connexion ()({identifiant,motDePasse})`
+  * Method: `POST`
+  * Parameter: `SESSION`
+  * Attack: ``
+  * Evidence: `SESSION`
+  * Other Info: `cookie:SESSION`
+
+
+Instances: 1
+
+### Solution
+
+This is an informational alert rather than a vulnerability and so there is nothing to fix.
+
+### Reference
+
+
+* [ https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/ ](https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/)
+
+
+
+#### Source ID: 3
+
 ### [ Storable and Cacheable Content ](https://www.zaproxy.org/docs/alerts/10049/)
 
 
@@ -472,6 +543,20 @@ The response contents are storable by caching components such as proxy servers, 
 * URL: http://host.docker.internal:4010/api/comptoir/moi
   * Node Name: `http://host.docker.internal:4010/api/comptoir/moi`
   * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
+* URL: http://host.docker.internal:4010/api/comptoir/connexion
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/connexion ()({identifiant,motDePasse})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
+* URL: http://host.docker.internal:4010/api/comptoir/deconnexion
+  * Node Name: `http://host.docker.internal:4010/api/comptoir/deconnexion`
+  * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: ``
@@ -492,7 +577,7 @@ The response contents are storable by caching components such as proxy servers, 
   * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
 
 
-Instances: 3
+Instances: 5
 
 ### Solution
 

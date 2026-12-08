@@ -12,14 +12,17 @@ npx @stoplight/prism-cli mock -p 4010 pharmarelais-comptoir.openapi.json
 npm start            # http://localhost:4200, /api relayé vers 127.0.0.1:4010 (proxy.conf.json)
 ```
 
-Une fois, dans la console du navigateur : `document.cookie = "SESSION=essai"`.
+Ouvrir http://localhost:4200 : la page de connexion s'affiche.
+- Avec le back Rust : `nbenali` / `Bellevue-Pharmacien-2026` (pharmacien) ou `lgarcia` / `Bellevue-Preparateur-2026`
+  (préparateur).
+- Avec Prism : n'importe quel identifiant et mot de passe (Prism renvoie l'exemple et pose un cookie).
 
 ## Forcer une réponse de Prism (dev uniquement)
 
 Dans la console du navigateur, une valeur d'en-tête `Prefer` par route :
 
 ```js
-window.prefer = { moi: 'example=preparateur' }                     // jouer le préparateur
+window.prefer = { moi: 'example=preparateur' }                     // jouer le préparateur (Prism)
 window.prefer = { recherche: 'code=429' }                          // décompte Retry-After
 window.prefer = { recherche: 'example=renouvelable', delivrance: 'example=renouvelable' }
 window.prefer = { recherche: 'example=renouvelableAttente' }       // « Pas avant le … »

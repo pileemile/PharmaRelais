@@ -1,53 +1,56 @@
-import { Component, inject, isDevMode, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { ComptoirApi } from '../../api/comptoir-api';
+import { ErreurApi } from '../../api/probleme';
+import { Decompte } from '../../etat/decompte';
 import { Session } from '../../etat/session';
 
 /**
- * Cible des 401. La vraie connexion (carte CPS, identifiants de l'officine) est hors du TP :
- * le back pose le cookie SESSION, HttpOnly ; le front ne le lit ni ne l'écrit.
+ * Connexion au poste du comptoir. Le back vérifie le mot de passe et pose le cookie SESSION
+ * (HttpOnly : le JavaScript ne peut pas le lire). Le mot de passe n'est gardé nulle part.
  */
 @Component({
   selector: 'app-connexion',
-  template: `
-    <section class="carte">
-      <h1>Reconnectez-vous</h1>
-      <p>Votre session a expiré ou ce poste n'est pas connecté.</p>
-      @if (dev) {
-        <p class="aide">
-          Développement : dans la console du navigateur, tapez
-          <code>document.cookie = "SESSION=essai"</code> puis « Réessayer ».
-        </p>
-      }
-      @if (erreur(); as message) {
-        <p class="erreur" role="alert">{{ message }}</p>
-      }
-      <button type="button" class="principal" (click)="reessayer()">Réessayer</button>
-    </section>
-  `,
-  styles: `
-    .aide {
-      color: var(--texte-doux);
-      font-size: 0.9rem;
-    }
-    .erreur {
-      color: var(--erreur);
-      font-weight: 600;
-    }
-  `,
+  templateUrl: './connexion.html',
+  styleUrl: './connexion.css',
 })
 export class ConnexionPage {
+  private readonly api = inject(ComptoirApi);
   private readonly session = inject(Session);
   private readonly router = inject(Router);
 
-  protected readonly dev = isDevMode();
+  protected readonly identifiant = signal('');
+  protected readonly motDePasse = signal('');
+  protected readonly enCours = signal(false);
   protected readonly erreur = signal<string | null>(null);
+  protected readonly decompte = new Decompte();
 
-  protected async reessayer(): Promise<void> {
-    const moi = await this.session.charger();
-    if (moi) {
+  protected readonly boutonActif = computed(
+    () => this.identifiant().trim() !== '' && this.motDePasse() !== '' && !this.enCours() && !this.decompte.actif(),
+  );
+
+  protected saisir(champ: 'identifiant' | 'motDePasse', evenement: Event): void {
+    this[champ].set((evenement.target as HTMLInputElement).value);
+    this.erreur.set(null);
+  }
+
+  protected async seConnecter(evenement: Event): Promise<void> {
+    evenement.preventDefault();
+    if (!this.boutonActif()) return;
+    this.enCours.set(true);
+    this.erreur.set(null);
+    try {
+      const moi = await this.api.connexion(this.identifiant().trim(), this.motDePasse());
+      this.motDePasse.set('');
+      this.session.connecte(moi);
       await this.router.navigate(['/comptoir']);
-    } else {
-      this.erreur.set(this.session.erreur());
+    } catch (err) {
+      if (!(err instanceof ErreurApi)) throw err;
+      this.erreur.set(err.probleme.title);
+      this.motDePasse.set('');
+      if (err.status === 429) this.decompte.demarrer(err.retryAfter ?? 60);
+    } finally {
+      this.enCours.set(false);
     }
   }
 }

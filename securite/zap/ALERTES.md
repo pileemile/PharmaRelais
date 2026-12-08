@@ -14,8 +14,8 @@ Pour comparaison : [`rapport_zap_back_rust.html`](rapport_zap_back_rust.html) (m
 
 | Alerte | Routes touchées | Qui la provoque | Ce que le vrai back doit faire |
 |---|---|---|---|
-| **X-Content-Type-Options Header Missing** [10021], risque faible | `/moi`, `/recherche`, `/ordonnances/{id}/delivrance` (réponses 200) | **Prism** : il n'ajoute pas cet en-tête. Ni le contrat ni le front n'y sont pour quelque chose. | Envoyer `X-Content-Type-Options: nosniff` sur toutes les réponses, pour qu'un navigateur n'interprète jamais une réponse JSON (données de santé) comme du HTML ou du script. Fait dans le back Rust (`back/src/lib.rs`, `entetes_securite`). |
-| **Cross-Domain Misconfiguration** [10098], risque moyen | les 4 routes | **Prism** : il répond `Access-Control-Allow-Origin: *` (CORS ouvert) par défaut. N'importe quel site pourrait alors lire les réponses depuis le navigateur d'un poste du comptoir. | Ne pas envoyer d'en-tête CORS du tout. Le front passe par la même origine (proxy en dev, même domaine en prod), il n'en a pas besoin. Si une autre origine devait un jour appeler l'API : liste blanche explicite, jamais `*`, surtout avec un cookie de session. Fait dans le back Rust (aucun en-tête CORS, vérifié par un test). |
+| **X-Content-Type-Options Header Missing** [10021], risque faible | `/connexion`, `/moi`, `/recherche`, `/ordonnances/{id}/delivrance` (réponses 200) | **Prism** : il n'ajoute pas cet en-tête. Ni le contrat ni le front n'y sont pour quelque chose. | Envoyer `X-Content-Type-Options: nosniff` sur toutes les réponses, pour qu'un navigateur n'interprète jamais une réponse JSON (données de santé) comme du HTML ou du script. Fait dans le back Rust (`back/src/lib.rs`, `entetes_securite`). |
+| **Cross-Domain Misconfiguration** [10098], risque moyen | toutes les routes, connexion et déconnexion comprises | **Prism** : il répond `Access-Control-Allow-Origin: *` (CORS ouvert) par défaut. N'importe quel site pourrait alors lire les réponses depuis le navigateur d'un poste du comptoir. | Ne pas envoyer d'en-tête CORS du tout. Le front passe par la même origine (proxy en dev, même domaine en prod), il n'en a pas besoin. Si une autre origine devait un jour appeler l'API : liste blanche explicite, jamais `*`, surtout avec un cookie de session. Fait dans le back Rust (aucun en-tête CORS, vérifié par un test). |
 
 ## Alerte apparue sur le back Rust, puis corrigée
 
@@ -43,7 +43,8 @@ Sous Linux, `host.docker.internal` n'existe pas d'office : il faut ajouter `--ad
 ```bash
 # 1. Serveur à scanner, sur toutes les interfaces (pour que le conteneur le voie)
 npx @stoplight/prism-cli mock pharmarelais-comptoir.openapi.json -h 0.0.0.0 -p 4010
-#    ou le back Rust :  ADRESSE=0.0.0.0:4010 cargo run --manifest-path back/Cargo.toml
+#    ou le back Rust (jetons de test pour que ZAP soit connecté avec SESSION=essai) :
+#    SESSIONS_DE_TEST=1 ADRESSE=0.0.0.0:4010 cargo run --manifest-path back/Cargo.toml
 
 # 2. Scan, depuis la racine du dépôt
 docker run --rm --add-host=host.docker.internal:host-gateway \
